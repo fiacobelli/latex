@@ -5,7 +5,7 @@
 \setbeamertemplate{background}{
   \begin{tikzpicture}
   \useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
-  \fill[color=lightgray] (0,2) rectangle (\the\paperwidth,\the\paperheight);
+  \fill[color=maroon] (0,2) rectangle (\the\paperwidth,\the\paperheight);
   \fill[color=maroon] (0,0) rectangle(2.95,1.9);
   \fill[color=gold] (3.05,0) rectangle(\the\paperwidth,1.9);
   \ifnum\thepage>1\relax%
@@ -17,7 +17,7 @@
 % Title page
 \defbeamertemplate*{title page}{texsx}[1][]
 { 
-   \vskip6cm%
+   \vskip2cm%
     \begin{beamercolorbox}[wd=12cm,leftskip=3cm,sep=8pt,#1]{title page header}
       \usebeamerfont{title}\inserttitle\par%
     \end{beamercolorbox}%

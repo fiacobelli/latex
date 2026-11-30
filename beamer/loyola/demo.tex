@@ -1,0 +1,82 @@
+\documentclass[aspectratio=169]{beamer}   % use aspectratio=43 for 4:3
+\usetheme{loyola}
+
+\titlelabel{Department of Health Informatics}
+\title[Quick Prez]{A Presentation Title That May Run to Two Lines}
+\subtitle{Explanatory text goes here}
+\author[J. Doe]{Jane Doe}
+\institute{School of Continuing Studies}
+\date{November 30, 2026}
+
+\begin{document}
+
+%\LUCtitleframe
+\maketitle
+\section{Introduction}
+
+\begin{frame}{Basic text slide}{A short sub-label}
+  \begin{itemize}
+    \item First point, with a \href{https://www.luc.edu}{hyperlink}
+    \item Second point with \alert{alerted text}
+      \begin{itemize}
+        \item A sub-point
+      \end{itemize}
+    \item Third point
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two columns}{Blocks in Madrid style}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Block}
+      Standard block in maroon and copper light.
+    \end{block}
+    \begin{exampleblock}{Example block}
+      Example block in gray.
+    \end{exampleblock}
+    \column{0.48\textwidth}
+    \begin{alertblock}{Alert block}
+      Alert block in gold.
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\section{Results}
+
+%\begin{chapterframes}
+%\begin{frame}{Chapter opener}{Optional label}
+ % Body text for a chapter-opener slide.
+%\end{frame}
+%\end{chapterframes}
+
+\begin{frame}{Display numbers}{Key figures}
+  \begin{columns}[T]
+    \column{0.45\textwidth}
+    {\scriptsize\bfseries\color{LUCmaroon} FUNDING\par}
+    {\Huge\bfseries \$1.2M\par}
+    \small Description of the number.
+    \column{0.45\textwidth}
+    {\scriptsize\bfseries\color{LUCmaroon} PARTICIPANTS\par}
+    {\Huge\bfseries 1,400\par}
+    \small Description of the number.
+  \end{columns}
+\end{frame}
+
+%\begin{maroonframes}
+%\begin{frame}{Emphasis slide (maroon)}{Use sparingly for pacing}
+ % This is a layout for emphasis.
+%  \begin{itemize}
+%    \item Gold bullets on maroon
+%  \end{itemize}
+%\end{frame}
+%\end{maroonframes}
+
+%\begin{darkframes}
+%\begin{frame}{Emphasis slide (dark)}{Another option}
+ % This is a layout for emphasis.
+%\end{frame}
+%\end{darkframes}
+
+%\LUCclosingframe[Endnote or URL goes here]{Thank you}
+
+\end{document}

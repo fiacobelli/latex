@@ -1,0 +1,267 @@
+% =====================================================================
+%  beamerthemeLoyola.sty
+%  A Madrid-style Beamer theme in Loyola University Chicago colours,
+%  following the LUC PowerPoint guidelines (Sept 2024), without logo.
+%
+%  Usage:   \usetheme{Loyola}
+%  Options: nosectionframes  -- don't insert a maroon section opener
+%                               automatically at each \section
+%
+%  Extra commands / environments provided:
+%    \titlelabel{...}         gold caps label above the title
+%    \LUCtitleframe           maroon title slide
+%    \LUCclosingframe[note]{Thank you}
+%    \begin{maroonframes} ... \end{maroonframes}   emphasis (maroon)
+%    \begin{darkframes}   ... \end{darkframes}     emphasis (dark)
+%    \begin{chapterframes}... \end{chapterframes}  chapter-opener style
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeLoyola}[2026/11/30 Loyola Chicago Madrid-style theme]
+
+\mode<presentation>
+
+\newif\ifLUC@sectionframes \LUC@sectionframestrue
+\DeclareOptionBeamer{nosectionframes}{\LUC@sectionframesfalse}
+\ProcessOptionsBeamer
+
+\RequirePackage{tikz}
+\RequirePackage{lmodern}
+
+% ---------------------------------------------------------------------
+%  Madrid's building blocks
+% ---------------------------------------------------------------------
+\useoutertheme{infolines}
+\useinnertheme[shadow]{rounded}
+\usecolortheme{whale}
+\usecolortheme{orchid}
+\setbeamertemplate{navigation symbols}{}
+
+% ---------------------------------------------------------------------
+%  Colour definitions (LUC PowerPoint colour definitions)
+% ---------------------------------------------------------------------
+\definecolor{LUCmaroon}{RGB}{90,7,34}
+\definecolor{LUCgold}{RGB}{234,170,0}
+\definecolor{LUCcopperlight}{RGB}{222,220,209}
+\definecolor{LUCgraydark}{RGB}{84,83,91}
+\definecolor{LUCgray}{RGB}{148,156,159}
+\definecolor{LUCgraylight}{RGB}{209,212,211}
+\definecolor{LUClink}{RGB}{90,7,34}
+\definecolor{LUClinkfollowed}{RGB}{141,0,51}
+
+% ---------------------------------------------------------------------
+%  Colours
+% ---------------------------------------------------------------------
+\setbeamercolor{normal text}{fg=LUCgraydark,bg=white}
+\setbeamercolor{structure}{fg=LUCmaroon}
+\setbeamercolor{alerted text}{fg=LUClinkfollowed}
+\setbeamercolor{example text}{fg=LUCgraydark}
+
+\setbeamercolor{palette primary}{fg=white,bg=LUCmaroon}
+\setbeamercolor{palette secondary}{fg=LUCgraydark,bg=LUCcopperlight}
+\setbeamercolor{palette tertiary}{fg=LUCmaroon,bg=LUCgold}
+\setbeamercolor{palette quaternary}{fg=white,bg=LUCmaroon}
+
+\setbeamercolor{author in head/foot}{fg=white,bg=LUCmaroon}
+\setbeamercolor{title in head/foot}{fg=LUCgraydark,bg=LUCcopperlight}
+\setbeamercolor{date in head/foot}{fg=LUCmaroon,bg=LUCgold}
+
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=LUCcopperlight}
+\setbeamercolor{frametitle}{fg=LUCgraydark,bg=}
+\setbeamercolor{framesubtitle}{fg=LUCmaroon}
+
+\setbeamercolor{item}{fg=LUCmaroon}
+\setbeamercolor{subitem}{fg=LUCgold}
+\setbeamercolor{subsubitem}{fg=LUCgray}
+
+\setbeamercolor{block title}{fg=white,bg=LUCmaroon}
+\setbeamercolor{block body}{fg=LUCgraydark,bg=LUCcopperlight}
+\setbeamercolor{block title alerted}{fg=LUCmaroon,bg=LUCgold}
+\setbeamercolor{block body alerted}{fg=LUCgraydark,bg=LUCcopperlight}
+\setbeamercolor{block title example}{fg=white,bg=LUCgraydark}
+\setbeamercolor{block body example}{fg=LUCgraydark,bg=LUCgraylight}
+
+\setbeamercolor{section in toc}{fg=LUCmaroon}
+\setbeamercolor{subsection in toc}{fg=LUCgraydark}
+
+% Hyperlinks (PDF viewers do not track "followed" links, so the
+% followed colour is only provided as LUClinkfollowed for manual use)
+\hypersetup{colorlinks=true,linkcolor=.,urlcolor=LUClink,citecolor=LUClink}
+
+% ---------------------------------------------------------------------
+%  Fonts
+% ---------------------------------------------------------------------
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\mdseries}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\scriptsize,series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{LUC label}{size=\scriptsize,series=\bfseries}
+\setbeamerfont{LUC details}{size=\tiny}
+
+% ---------------------------------------------------------------------
+%  Headline: thin maroon bar with gold tab at top right
+% ---------------------------------------------------------------------
+\newlength\LUC@barheight  \setlength\LUC@barheight{0.22cm}
+\newlength\LUC@tabheight  \setlength\LUC@tabheight{0.09cm}
+
+\setbeamertemplate{headline}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\LUC@barheight);
+    \fill[LUCmaroon] (0,0) rectangle (\paperwidth,\LUC@barheight);
+    \fill[LUCgold] ({0.78\paperwidth},{\LUC@barheight-\LUC@tabheight})
+                   rectangle (\paperwidth,\LUC@barheight);
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------------------
+%  Footline: Madrid's three boxes, with "Loyola University Chicago"
+%  identified on every slide
+% ---------------------------------------------------------------------
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}Loyola University Chicago
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshortauthor
+    \ifx\insertshortauthor\@empty\else\ifx\inserttitle\@empty\else\ --\ \fi\fi
+    \insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% ---------------------------------------------------------------------
+%  Frame title: bold headline + maroon caps sub-label (no box)
+% ---------------------------------------------------------------------
+\setbeamertemplate{frametitle}{%
+  \vskip0.3em
+  \begin{beamercolorbox}[wd=\textwidth,left]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \ifx\insertframesubtitle\@empty\else
+      \vskip0.15em
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+       \MakeUppercase{\insertframesubtitle}\par}%
+    \fi
+  \end{beamercolorbox}%
+  \vskip-0.2em
+}
+
+% ---------------------------------------------------------------------
+%  Solid background canvas (used by title, section, emphasis, closing)
+% ---------------------------------------------------------------------
+\defbeamertemplate{background canvas}{LUCsolid}[1]{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \fill[#1] (0,0) rectangle (\paperwidth,\paperheight);
+    \fill[LUCgold] ({0.78\paperwidth},{\paperheight-\LUC@tabheight})
+                   rectangle (\paperwidth,\paperheight);
+  \end{tikzpicture}%
+}
+
+% Turn a group of frames into "colour" frames (white text, gold accents)
+\newcommand\LUC@colourslides[1]{%
+  \setbeamertemplate{background canvas}[LUCsolid]{#1}%
+  \setbeamercolor{normal text}{fg=white,bg=#1}%
+  \setbeamercolor{frametitle}{fg=white,bg=}%
+  \setbeamercolor{framesubtitle}{fg=LUCgold}%
+  \setbeamercolor{structure}{fg=LUCgold}%
+  \setbeamercolor{item}{fg=LUCgold}%
+  \setbeamercolor{subitem}{fg=LUCcopperlight}%
+  \setbeamercolor{alerted text}{fg=LUCgold}%
+  \hypersetup{urlcolor=LUCgold}%
+  \usebeamercolor[fg]{normal text}%
+}
+
+\newenvironment{maroonframes}{\LUC@colourslides{LUCmaroon}}{}
+\newenvironment{darkframes}{\LUC@colourslides{LUCgraydark}}{}
+
+% Chapter-opener style: frame title in a full-width maroon band
+\newenvironment{chapterframes}{%
+  \setbeamertemplate{frametitle}{%
+    \nointerlineskip
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.6em,dp=1.1em,leftskip=1.2em]{palette primary}%
+      \usebeamerfont{frametitle}\MakeUppercase{\insertframetitle}%
+      \ifx\insertframesubtitle\@empty\else
+        \\[0.2em]{\usebeamerfont{framesubtitle}\color{LUCgold}%
+        \MakeUppercase{\insertframesubtitle}}%
+      \fi
+    \end{beamercolorbox}%
+    \vskip0.6em}%
+}{}
+
+% ---------------------------------------------------------------------
+%  Title slide
+% ---------------------------------------------------------------------
+\def\LUC@label{}
+\newcommand\titlelabel[1]{\def\LUC@label{#1}}
+
+\defbeamertemplate*{title page}{Loyola}{%
+  \vfill
+  \begin{minipage}{0.82\textwidth}
+    \ifx\LUC@label\@empty\else
+      {\usebeamerfont{LUC label}\color{LUCgold}\MakeUppercase{\LUC@label}\par}
+      \vskip0.6em
+    \fi
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+    \ifx\insertsubtitle\@empty\else
+      \vskip0.7em
+      {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+    \fi
+  \end{minipage}
+  \vfill
+  {\usebeamerfont{LUC details}\color{LUCcopperlight}%
+   \insertauthor
+   \ifx\insertdate\@empty\else\ \textbullet\ \insertdate\fi
+   \ifx\insertinstitute\@empty\else\ \textbullet\ \insertinstitute\fi\par}
+  \vskip0.25em
+  {\color{LUCcopperlight}\rule{0.55\textwidth}{0.3pt}\par}
+  \vskip1em
+}
+
+\newcommand\LUCtitleframe{%
+  {\setbeamertemplate{background canvas}[LUCsolid]{LUCmaroon}%
+   \begin{frame}[plain,noframenumbering]\titlepage\end{frame}}%
+}
+
+% ---------------------------------------------------------------------
+%  Section openers (automatic unless "nosectionframes")
+% ---------------------------------------------------------------------
+\defbeamertemplate*{section page}{Loyola}{%
+  \vfill
+  {\usebeamerfont{LUC label}\color{LUCgold}SECTION \insertsectionnumber\par}
+  \vskip0.5em
+  {\usebeamerfont{title}\color{white}\MakeUppercase{\insertsectionhead}\par}
+  \vfill
+}
+
+\ifLUC@sectionframes
+  \AtBeginSection[]{%
+    {\LUC@colourslides{LUCmaroon}%
+     \begin{frame}[noframenumbering]\sectionpage\end{frame}}%
+  }
+\fi
+
+% ---------------------------------------------------------------------
+%  Closing slide
+% ---------------------------------------------------------------------
+\newcommand\LUCclosingframe[2][]{%
+  {\setbeamertemplate{background canvas}[LUCsolid]{LUCmaroon}%
+   \begin{frame}[plain,noframenumbering]
+     \vfill
+     {\usebeamerfont{title}\color{white}#2\par}
+     \if\relax\detokenize{#1}\relax\else
+       \vskip0.6em{\usebeamerfont{LUC label}\color{LUCgold}#1\par}
+     \fi
+     \vfill
+     {\usebeamerfont{LUC details}\color{LUCcopperlight}LOYOLA UNIVERSITY CHICAGO\par}
+     \vskip1em
+   \end{frame}}%
+}
+
+\mode<all>
